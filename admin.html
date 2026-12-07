@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>UR Designs | Admin Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="admin-body">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="UR Designs home">
+        <img src="assets/brand-logo.webp" alt="UR Designs logo" />
+        <span class="brand-name"
+          >UR <b>DESIGNS</b><small>PERSONALISED. PRECISE. YOURS.</small></span
+        >
+      </a>
+      <div class="header-actions">
+        <a class="btn btn-light admin-back-btn" href="index.html"
+          >← Back to Store</a
+        >
+      </div>
+    </header>
+
+    <main class="admin-page-shell">
+      <section class="admin-page-card" aria-label="Admin panel">
+        <div class="admin-head">
+          <div>
+            <span class="eyebrow">STORE MANAGEMENT</span>
+            <h2>Admin <em>Panel</em></h2>
+          </div>
+          <div class="admin-head-actions">
+            <button
+              type="button"
+              class="admin-btn-sm hidden"
+              id="adminLogoutBtn"
+            >
+              Log out
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-login-box" id="adminLoginSection">
+          <p class="admin-subcopy">
+            Sign in with your admin password to add, edit, or delete products
+            and categories.
+          </p>
+          <p class="admin-hint hidden" id="adminDefaultHint">
+            Default password: <code>admin123</code> (you can change it after
+            signing in).
+          </p>
+          <form id="adminLoginForm" class="admin-form">
+            <label class="field-label">
+              Admin password
+              <input
+                id="adminLoginPassword"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Enter admin password"
+                required
+              />
+            </label>
+            <p class="admin-login-error hidden" id="adminLoginError"></p>
+            <button type="submit" class="btn btn-primary">Sign in ↗</button>
+          </form>
+        </div>
+
+        <div class="admin-dashboard hidden" id="adminDashboardSection">
+          <div class="admin-tabs">
+            <button
+              type="button"
+              class="admin-tab active"
+              data-admin-tab="products"
+            >
+              Products
+            </button>
+            <button type="button" class="admin-tab" data-admin-tab="categories">
+              Categories
+            </button>
+            <button type="button" class="admin-tab" data-admin-tab="security">
+              Password &amp; Data
+            </button>
+          </div>
+
+          <div class="admin-notice hidden" id="adminNotice"></div>
+
+          <div class="admin-panel" data-admin-panel="products">
+            <div class="admin-split">
+              <div class="admin-list-col">
+                <input
+                  id="adminProductSearch"
+                  class="admin-search"
+                  type="search"
+                  placeholder="Filter products..."
+                  aria-label="Filter admin products"
+                />
+                <div class="admin-list" id="adminProductList"></div>
+              </div>
+              <form id="adminProductForm" class="admin-form admin-form-card">
+                <h3 id="adminProductFormTitle">Add new product</h3>
+                <input type="hidden" id="adminProdId" />
+                <label class="field-label">
+                  Product name
+                  <input
+                    id="adminProdName"
+                    type="text"
+                    placeholder="e.g. Engraved Ceramic Mug"
+                    required
+                  />
+                </label>
+                <div class="admin-two-col">
+                  <label class="field-label">
+                    Category
+                    <select id="adminProdCategory" required></select>
+                  </label>
+                  <label class="field-label">
+                    Price (LKR, 0 = Quote)
+                    <input
+                      id="adminProdPrice"
+                      type="number"
+                      min="0"
+                      step="50"
+                      placeholder="2500"
+                    />
+                  </label>
+                </div>
+                <div class="admin-two-col">
+                  <label class="field-label">
+                    Badge (optional)
+                    <input
+                      id="adminProdBadge"
+                      type="text"
+                      placeholder="e.g. Popular"
+                    />
+                  </label>
+                  <label class="field-label">
+                    Artwork label
+                    <input
+                      id="adminProdLabel"
+                      type="text"
+                      placeholder="YOUR NAME"
+                    />
+                  </label>
+                </div>
+                <div class="admin-two-col">
+                  <label class="field-label">
+                    Background tone
+                    <input id="adminProdTone" type="color" value="#dce4ed" />
+                  </label>
+                  <label class="field-label">
+                    Variants (comma separated)
+                    <input
+                      id="adminProdVariants"
+                      type="text"
+                      placeholder="Silver, Black, Gold"
+                    />
+                  </label>
+                </div>
+                <label class="field-label">
+                  Image URL
+                  <input
+                    id="adminProdImage"
+                    type="text"
+                    placeholder="https://... or upload below"
+                  />
+                </label>
+                <label class="field-label">
+                  Or upload product image
+                  <input
+                    id="adminProdImageFile"
+                    type="file"
+                    accept="image/*"
+                  />
+                </label>
+                <label class="field-label">
+                  Description
+                  <textarea
+                    id="adminProdDesc"
+                    rows="2"
+                    placeholder="Short product description..."
+                  ></textarea>
+                </label>
+                <div class="admin-form-actions">
+                  <button
+                    type="submit"
+                    class="btn btn-primary"
+                    id="adminProdSubmitBtn"
+                  >
+                    Add product
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-light hidden"
+                    id="adminProdCancelBtn"
+                  >
+                    Cancel edit
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="admin-panel hidden" data-admin-panel="categories">
+            <div class="admin-split">
+              <div class="admin-list-col">
+                <div class="admin-list" id="adminCategoryList"></div>
+              </div>
+              <form id="adminCategoryForm" class="admin-form admin-form-card">
+                <h3 id="adminCategoryFormTitle">Add new category</h3>
+                <input type="hidden" id="adminCatOldKey" />
+                <label class="field-label">
+                  Category name
+                  <input
+                    id="adminCatKey"
+                    type="text"
+                    placeholder="e.g. Mugs"
+                    required
+                  />
+                </label>
+                <label class="field-label">
+                  Display subtitle
+                  <input
+                    id="adminCatLabel"
+                    type="text"
+                    placeholder="e.g. Custom ceramic mugs"
+                  />
+                </label>
+                <div class="admin-form-actions">
+                  <button
+                    type="submit"
+                    class="btn btn-primary"
+                    id="adminCatSubmitBtn"
+                  >
+                    Add category
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-light hidden"
+                    id="adminCatCancelBtn"
+                  >
+                    Cancel edit
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="admin-panel hidden" data-admin-panel="security">
+            <div class="admin-split">
+              <form id="adminPasswordForm" class="admin-form admin-form-card">
+                <h3>Change admin password</h3>
+                <label class="field-label">
+                  Current password
+                  <input
+                    id="adminCurrentPassword"
+                    type="password"
+                    autocomplete="current-password"
+                    required
+                  />
+                </label>
+                <label class="field-label">
+                  New password (min 4 characters)
+                  <input
+                    id="adminNewPassword"
+                    type="password"
+                    autocomplete="new-password"
+                    minlength="4"
+                    required
+                  />
+                </label>
+                <label class="field-label">
+                  Confirm new password
+                  <input
+                    id="adminConfirmPassword"
+                    type="password"
+                    autocomplete="new-password"
+                    minlength="4"
+                    required
+                  />
+                </label>
+                <button type="submit" class="btn btn-primary">
+                  Update password
+                </button>
+              </form>
+
+              <div class="admin-form-card admin-data-card">
+                <h3>Catalogue storage</h3>
+                <p class="admin-subcopy">
+                  Changes made here sync with your Firebase Firestore database
+                  and local browser storage.
+                </p>
+                <button
+                  type="button"
+                  class="btn btn-light admin-reset-btn"
+                  id="adminResetCatalogBtn"
+                >
+                  Reset to default catalogue
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="src/config/storeConfig.js"></script>
+    <script src="src/utils/helpers.js"></script>
+    <script src="src/services/DatabaseService.js"></script>
+    <script src="src/models/ProductModel.js"></script>
+    <script src="src/models/AdminModel.js"></script>
+    <script src="src/views/AdminView.js"></script>
+    <script src="src/controllers/AdminController.js"></script>
+    <script src="src/adminApp.js"></script>
+  </body>
+</html>

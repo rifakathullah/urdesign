@@ -59,7 +59,7 @@ window.URDesigns.Config = {
     {
       label: "TikTok",
       value: "@ur.designs",
-      icon: "♪",
+      icon: "ᕷ",
       href: "https://www.tiktok.com/@ur.designs",
       external: true,
     },
